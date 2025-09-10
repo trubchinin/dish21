@@ -1,0 +1,39 @@
+<!doctype html><html lang="uk"><head>
+<meta charset="utf-8"><title>Реєстрація — Сайт для продажу посуду</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/styles.css">
+</head><body>
+<header><nav><ul>
+<li><a href="index.html">Головна</a></li>
+<li><a href="articles/index.html">Статті</a></li>
+<li><a href="catalog.html">Каталог</a></li>
+<li><a href="gallery.html">Галерея зображень</a></li>
+<li><a class="active" href="register.html">Реєстрація</a></li>
+<li><a href="contacts.html">Контакти</a></li>
+</ul></nav></header>
+<main class="main">
+<h1>Реєстрація</h1>
+<form>
+  <div class="row"><label for="ln">Прізвище</label><input class="name-cap" id="ln" type="text" placeholder="Прізвище" required></div>
+  <div class="row"><label for="fn">Ім’я</label><input class="name-cap" id="fn" type="text" placeholder="Ім’я" required></div>
+  <div class="row"><label for="email">Адреса електронної пошти</label><input id="email" type="email" placeholder="name@example.com" required></div>
+  <div class="row"><label for="pwd">Пароль</label><input id="pwd" type="password" required></div>
+  <div class="row"><label for="site">Адреса вашого сайту</label><input id="site" type="url" value="http://"></div>
+  <div class="row"><label>Виберіть стать</label>
+    <label><input type="radio" name="gender" value="m"> Чоловіча</label>
+    <label><input type="radio" name="gender" value="f"> Жіноча</label>
+    <label><input type="radio" name="gender" value="n"> Інше</label>
+  </div>
+  <div class="row"><label for="dob">Дата народження</label><input id="dob" type="date"></div>
+  <div class="row"><label>Стравам якої кухні віддаєте перевагу?</label>
+    <label><input type="checkbox" name="cuisine" value="ua"> Українська</label>
+    <label><input type="checkbox" name="cuisine" value="it"> Італійська</label>
+    <label><input type="checkbox" name="cuisine" value="jp"> Японська</label>
+  </div>
+  <div class="row"><label for="about">Про себе (довільно)</label><textarea id="about" rows="4" placeholder="Кілька слів про себе…"></textarea></div>
+  <div class="row"><button type="submit">Зареєструватися</button> <button type="reset">Очистити форму</button></div>
+</form>
+<p class="small">Поведінка: email підсвічується під час введення; кнопки змінюють колір при натисканні; ПІБ — кожне слово з великої літери; hover на checkbox/radio — пунктир.</p>
+</main>
+<footer>&copy; <span id="y"></span> SvitPosudu</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body></html>
