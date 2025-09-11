@@ -42,6 +42,73 @@
 	console.log('[LR3] Slider initialized, slides=', slides.length);
 })();
 
+// ===== LR4: AJAX + REST for /contacts.html =====
+(function () {
+	const listBox = document.getElementById('locList');
+	if (!listBox) return; // тільки для сторінки "Контакти"
+
+	const gmap = document.getElementById('gmap');
+	const dName = document.getElementById('dName');
+	const dAddr = document.getElementById('dAddr');
+	const dHours = document.getElementById('dHours');
+	const dPhones = document.getElementById('dPhones');
+
+	function setMapCenter(lat, lng, z = 13) {
+		// Google Maps Embed: оновлюємо src, щоб центр змістився на вибраний об’єкт
+		gmap.src = `https://www.google.com/maps?q=${lat},${lng}&z=${z}&output=embed`;
+	}
+
+	async function fetchJSON(url) {
+		const r = await fetch(url, { headers: { Accept: 'application/json' } });
+		if (!r.ok) throw new Error(`HTTP ${r.status}`);
+		return await r.json();
+	}
+
+	async function loadList() {
+		listBox.innerHTML = 'Завантаження…';
+		try {
+			const items = await fetchJSON('/api/locations');
+			listBox.innerHTML = '';
+			items.forEach((it, idx) => {
+				const btn = document.createElement('button');
+				btn.className = 'loc-item';
+				btn.type = 'button';
+				btn.dataset.id = it.id;
+				btn.innerHTML = `<strong>${it.name}</strong><br><span class="small">${it.address}</span>`;
+				btn.addEventListener('click', () => selectItem(it.id));
+				listBox.appendChild(btn);
+				if (idx === 0) selectItem(it.id); // авто-вибір першого
+			});
+			console.log('[LR4] Loaded locations:', items.length);
+		} catch (e) {
+			listBox.innerHTML = 'Помилка завантаження переліку.';
+			console.error('[LR4] /api/locations error', e);
+		}
+	}
+
+	async function selectItem(id) {
+		// активний елемент
+		listBox
+			.querySelectorAll('.loc-item')
+			.forEach((b) => b.classList.toggle('active', b.dataset.id === id));
+		try {
+			const it = await fetchJSON(`/api/locations/${id}`);
+			dName.textContent = it.name;
+			dAddr.textContent = it.address;
+			dHours.textContent = it.hours;
+			dPhones.textContent = Array.isArray(it.phones)
+				? it.phones.join(', ')
+				: it.phones;
+			setMapCenter(it.lat, it.lng, 14);
+			console.log('[LR4] Selected:', id, it.lat, it.lng);
+		} catch (e) {
+			console.error('[LR4] /api/locations/:id error', e);
+		}
+	}
+
+	loadList();
+})();
+
 // ===== FORM VALIDATION =====
 (function () {
 	// Register form basic checks
