@@ -1,32 +1,92 @@
-<!doctype html><html lang="uk"><head>
-<meta charset="utf-8"><title>Контакти — Сайт для продажу посуду</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/styles.css">
-</head><body>
-<header><nav><ul>
-<li><a href="index.html">Головна</a></li>
-<li><a href="articles/index.html">Статті</a></li>
-<li><a href="catalog.html">Каталог</a></li>
-<li><a href="gallery.html">Галерея зображень</a></li>
-<li><a href="register.html">Реєстрація</a></li>
-<li><a class="active" href="contacts.html">Контакти</a></li>
-</ul></nav></header>
-<main class="main">
-<h1>Контакти</h1>
-<p><strong>Адреса:</strong> м. Полтава, вул. Прикладна, 10</p>
-<p><strong>Телефон:</strong> +380 50 000 00 00</p>
-<p><strong>Email:</strong> info@svitposudu.example</p>
-<h2>Як дістатися</h2>
-<p>Схема проїзду:</p>
-<img src="img/map.png" alt="Карта проїзду" style="max-width:100%;height:auto;border:1px solid #eee;border-radius:8px">
-<h2>Зворотній зв’язок</h2>
-<form>
-  <div class="row"><label for="cname">Ім’я</label><input id="cname" type="text" placeholder="Ваше ім’я"></div>
-  <div class="row"><label for="cphone">Телефон</label><input id="cphone" type="text" placeholder="+380..."></div>
-  <div class="row"><label for="cemail">Email</label><input id="cemail" type="email" placeholder="name@example.com"></div>
-  <div class="row"><label for="cmsg">Запитання</label><textarea id="cmsg" rows="4" placeholder="Ваше повідомлення..."></textarea></div>
-  <div class="row"><button type="submit">Надіслати</button></div>
-</form>
-</main>
-<footer>&copy; <span id="y"></span> SvitPosudu</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
-</body></html>
+<!DOCTYPE html>
+<html lang="uk">
+	<head>
+		<meta charset="utf-8" />
+		<title>Контакти — Сайт для продажу посуду</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<link rel="stylesheet" href="css/styles.css" />
+	</head>
+	<body>
+		<header>
+			<nav>
+				<ul>
+					<li><a href="index.html">Головна</a></li>
+					<li><a href="articles/index.html">Статті</a></li>
+					<li><a href="catalog.html">Каталог</a></li>
+					<li><a href="gallery.html">Галерея зображень</a></li>
+					<li><a href="register.html">Реєстрація</a></li>
+					<li><a class="active" href="contacts.html">Контакти</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main class="main">
+			<h1>Контакти</h1>
+			<p><strong>Адреса:</strong> м. Полтава, вул. Прикладна, 10</p>
+			<p><strong>Телефон:</strong> +380 50 000 00 00</p>
+			<p><strong>Email:</strong> info@svitposudu.example</p>
+
+			<h2>Як дістатися</h2>
+			<img
+				src="img/map.png"
+				alt="Карта проїзду"
+				style="
+					max-width: 100%;
+					height: auto;
+					border: 1px solid #eee;
+					border-radius: 8px;
+				"
+			/>
+
+			<h2>Зворотній зв’язок</h2>
+			<form id="contactForm">
+				<div class="row">
+					<label for="cname">Ім’я</label
+					><input
+						id="cname"
+						type="text"
+						placeholder="Ваше ім’я"
+						required
+					/>
+				</div>
+				<div class="row">
+					<label for="cphone"
+						>Телефон у форматі +38 (0xx) xxx-xx-xx</label
+					>
+					<input
+						id="cphone"
+						type="text"
+						inputmode="numeric"
+						placeholder="+38 (0__) ___-__-__"
+						required
+					/>
+				</div>
+				<div class="row">
+					<label for="cemail">Email</label
+					><input
+						id="cemail"
+						type="email"
+						placeholder="name@example.com"
+						required
+					/>
+				</div>
+				<div class="row">
+					<label for="cmsg">Запитання</label
+					><textarea
+						id="cmsg"
+						rows="4"
+						placeholder="Ваше повідомлення..."
+						required
+					></textarea>
+				</div>
+				<div class="row"><button type="submit">Надіслати</button></div>
+			</form>
+		</main>
+
+		<footer>&copy; <span id="y"></span> SvitPosudu</footer>
+		<script>
+			document.getElementById('y').textContent = new Date().getFullYear();
+		</script>
+		<script src="js/main.js"></script>
+	</body>
+</html>

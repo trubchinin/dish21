@@ -1,37 +1,63 @@
-<!doctype html><html lang="uk"><head>
-<meta charset="utf-8"><title>Галерея зображень — Сайт для продажу посуду</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/styles.css">
-</head><body>
-<header><nav><ul>
-<li><a href="index.html">Головна</a></li>
-<li><a href="articles/index.html">Статті</a></li>
-<li><a href="catalog.html">Каталог</a></li>
-<li><a class="active" href="gallery.html">Галерея зображень</a></li>
-<li><a href="register.html">Реєстрація</a></li>
-<li><a href="contacts.html">Контакти</a></li>
-</ul></nav></header>
-<main class="main">
-<h1>Галерея зображень</h1>
-<div class="gallery-page">
-  <div class="gallery-grid">
-    <div class="gallery-item">
-      <a target="_blank" href="gallery/full/dish-1.jpg">
-        <img src="gallery/thumbs/dish-1.jpg" alt="Приклад 1">
-      </a><span class="format">JPEG (.jpg)</span>
-    </div>
-    <div class="gallery-item">
-      <a target="_blank" href="gallery/full/dish-2.png">
-        <img src="gallery/thumbs/dish-2.png" alt="Приклад 2">
-      </a><span class="format">PNG (.png)</span>
-    </div>
-    <div class="gallery-item">
-      <a target="_blank" href="gallery/full/dish-3.webp">
-        <img src="gallery/thumbs/dish-3.webp" alt="Приклад 3">
-      </a><span class="format">WEBP (.webp)</span>
-    </div>
-  </div>
-</div>
-</main>
-<footer>&copy; <span id="y"></span> SvitPosudu</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
-</body></html>
+<!DOCTYPE html>
+<html lang="uk">
+	<head>
+		<meta charset="utf-8" />
+		<title>Галерея зображень — Сайт для продажу посуду</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<link rel="stylesheet" href="css/styles.css" />
+	</head>
+	<body>
+		<header>
+			<nav>
+				<ul>
+					<li><a href="index.html">Головна</a></li>
+					<li><a href="articles/index.html">Статті</a></li>
+					<li><a href="catalog.html">Каталог</a></li>
+					<li>
+						<a class="active" href="gallery.html"
+							>Галерея зображень</a
+						>
+					</li>
+					<li><a href="register.html">Реєстрація</a></li>
+					<li><a href="contacts.html">Контакти</a></li>
+				</ul>
+			</nav>
+		</header>
+		<main class="main">
+			<h1>Галерея зображень</h1>
+			<div class="gallery-page">
+				<div class="gallery-grid">
+					<div class="gallery-item">
+						<a target="_blank" href="gallery/full/dish-1.jpg">
+							<img
+								src="gallery/thumbs/dish-1.jpg"
+								alt="Приклад 1"
+							/> </a
+						><span class="format">JPEG (.jpg)</span>
+					</div>
+					<div class="gallery-item">
+						<a target="_blank" href="gallery/full/dish-2.png">
+							<img
+								src="gallery/thumbs/dish-2.png"
+								alt="Приклад 2"
+							/> </a
+						><span class="format">PNG (.png)</span>
+					</div>
+					<div class="gallery-item">
+						<a target="_blank" href="gallery/full/dish-3.webp">
+							<img
+								src="gallery/thumbs/dish-3.webp"
+								alt="Приклад 3"
+							/> </a
+						><span class="format">WEBP (.webp)</span>
+					</div>
+				</div>
+			</div>
+		</main>
+		<footer>&copy; <span id="y"></span> SvitPosudu</footer>
+		<script>
+			document.getElementById('y').textContent = new Date().getFullYear();
+		</script>
+		<script src="js/main.js"></script>
+	</body>
+</html>

@@ -231,3 +231,89 @@ hr.sep {
 	font-size: 0.9rem;
 	color: var(--muted);
 }
+
+/* === SLIDER (LR3, variant 21: square dots bottom-center, no arrows) === */
+.slider {
+	position: relative;
+	max-width: 1000px;
+	margin: 16px auto 24px;
+	border-radius: 12px;
+	overflow: hidden;
+	background: #000;
+}
+.slides {
+	position: relative;
+}
+.slide {
+	display: none;
+}
+.slide.is-active {
+	display: block;
+}
+.slide img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+.slider-controls {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	align-items: center;
+	padding: 10px;
+	background: #fff;
+}
+.slider-controls .dot {
+	width: 14px;
+	height: 14px;
+	background: #ccc;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: 0.15s;
+}
+.slider-controls .dot:hover {
+	background: #999;
+}
+.slider-controls .dot[aria-current='true'] {
+	background: var(--accent-2);
+}
+
+/* === SORTABLE TABLE === */
+.table-wrap {
+	margin-top: 24px;
+}
+table.sortable {
+	width: 100%;
+	border-collapse: collapse;
+	background: #fff;
+}
+table.sortable th,
+table.sortable td {
+	padding: 10px 12px;
+	border: 1px solid #eee;
+	text-align: left;
+}
+table.sortable th {
+	background: #f7f7f7;
+	user-select: none;
+	cursor: pointer;
+}
+table.sortable th.sort-asc::after {
+	content: ' ↑';
+	color: #888;
+}
+table.sortable th.sort-desc::after {
+	content: ' ↓';
+	color: #888;
+}
+
+/* === SMALL FORM FEEDBACK === */
+.msg-ok {
+	color: var(--ok);
+	font-weight: 600;
+}
+.msg-err {
+	color: var(--danger);
+	font-weight: 600;
+}

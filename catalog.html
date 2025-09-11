@@ -1,41 +1,127 @@
-<!doctype html><html lang="uk"><head>
-<meta charset="utf-8"><title>Каталог — Сайт для продажу посуду</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/styles.css">
-</head><body>
-<header><nav><ul>
-<li><a href="index.html">Головна</a></li>
-<li><a href="articles/index.html">Статті</a></li>
-<li><a class="active" href="catalog.html">Каталог</a></li>
-<li><a href="gallery.html">Галерея зображень</a></li>
-<li><a href="register.html">Реєстрація</a></li>
-<li><a href="contacts.html">Контакти</a></li>
-</ul></nav></header>
-<main class="main">
-<h1>Каталог</h1>
-<ul class="cat">
-  <li>Каструлі
-    <ul class="subcat">
-      <li class="is-new">Нержавіюча сталь</li>
-      <li>Алюміній</li>
-      <li>Чавун</li>
-    </ul>
-  </li>
-  <li>Тарілки
-    <ul class="subcat">
-      <li>Обідні</li>
-      <li class="is-new">Десертні</li>
-      <li>Глибокі</li>
-    </ul>
-  </li>
-  <li>Скляний посуд
-    <ul class="subcat">
-      <li>Келихи</li>
-      <li class="is-new">Стакани</li>
-      <li>Графіни</li>
-    </ul>
-  </li>
-</ul>
-</main>
-<footer>&copy; <span id="y"></span> SvitPosudu</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
-</body></html>
+<!DOCTYPE html>
+<html lang="uk">
+	<head>
+		<meta charset="utf-8" />
+		<title>Каталог — Сайт для продажу посуду</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<link rel="stylesheet" href="css/styles.css" />
+	</head>
+	<body>
+		<header>
+			<nav>
+				<ul>
+					<li><a href="index.html">Головна</a></li>
+					<li><a href="articles/index.html">Статті</a></li>
+					<li><a class="active" href="catalog.html">Каталог</a></li>
+					<li><a href="gallery.html">Галерея зображень</a></li>
+					<li><a href="register.html">Реєстрація</a></li>
+					<li><a href="contacts.html">Контакти</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main class="main">
+			<h1>Каталог</h1>
+
+			<ul class="cat">
+				<li>
+					Каструлі
+					<ul class="subcat">
+						<li class="is-new">Нержавіюча сталь</li>
+						<li>Алюміній</li>
+						<li>Чавун</li>
+					</ul>
+				</li>
+				<li>
+					Тарілки
+					<ul class="subcat">
+						<li>Обідні</li>
+						<li class="is-new">Десертні</li>
+						<li>Глибокі</li>
+					</ul>
+				</li>
+				<li>
+					Скляний посуд
+					<ul class="subcat">
+						<li>Келихи</li>
+						<li class="is-new">Стакани</li>
+						<li>Графіни</li>
+					</ul>
+				</li>
+			</ul>
+
+			<div class="table-wrap">
+				<h2>
+					Характеристики (сортування з ігноруванням початкових цифр у
+					першому стовпці)
+				</h2>
+				<table
+					id="features"
+					class="sortable"
+					data-ignore-leading-digits="true"
+				>
+					<thead>
+						<tr>
+							<th>Найменування (код+назва)</th>
+							<th>Матеріал</th>
+							<th>Діаметр</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>765А_перший_тому_що_А</td>
+							<td>Скло</td>
+							<td>24</td>
+						</tr>
+						<tr>
+							<td>3678Б_другий</td>
+							<td>Нержавіюча сталь</td>
+							<td>20</td>
+						</tr>
+						<tr>
+							<td>2133В_третій</td>
+							<td>Кераміка</td>
+							<td>26</td>
+						</tr>
+						<tr>
+							<td>007Z_чашка</td>
+							<td>Фарфор</td>
+							<td>12</td>
+						</tr>
+						<tr>
+							<td>010A_тарілка</td>
+							<td>Кераміка</td>
+							<td>22</td>
+						</tr>
+					</tbody>
+				</table>
+				<p class="small">
+					Клік по заголовку сортує; для 1-го стовпця початкові цифри
+					ігноруються.
+				</p>
+			</div>
+
+			<hr class="sep" />
+
+			<h2>Перевірка коду товару</h2>
+			<form id="codeForm">
+				<label for="productCode">Код товару (1000–10000):</label><br />
+				<input
+					type="number"
+					id="productCode"
+					min="1000"
+					max="10000"
+					required
+				/>
+				<button type="submit">Перевірити</button>
+				<span id="codeMsg" class="small"></span>
+			</form>
+		</main>
+
+		<footer>&copy; <span id="y"></span> SvitPosudu</footer>
+		<script>
+			document.getElementById('y').textContent = new Date().getFullYear();
+		</script>
+		<script src="js/main.js"></script>
+	</body>
+</html>
